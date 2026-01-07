@@ -78,7 +78,7 @@ FLALINGO (Master Brand)
 **Primary Colors:**
 - Navy: `#1E3A5F` - Primary text, headings, authority elements
 - Navy Dark: `#0F172A` - Maximum emphasis, dark mode, Business segment
-- Cream: `#FDF8F3` - Primary page background
+- Cream: `#faf9f7` - Primary page background
 - White: `#FFFFFF` - Card surfaces, elevated elements
 
 **Accent Colors:**
@@ -313,7 +313,7 @@ Alternative: Plus Jakarta Sans (with sans-serif fallback)
 
 ```css
 /* Core Colors */
---background: #FDF8F3;
+--background: #faf9f7;
 --text-navy: #1E3A5F;
 --text-navy-dark: #0F172A;
 --text-slate: #475569;
