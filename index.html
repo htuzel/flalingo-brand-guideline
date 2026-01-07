@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flalingo Brand Guidelines</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: { DEFAULT: '#1E3A5F', dark: '#0F172A', light: '#2D4A6F' },
+                        cream: '#FDF8F3',
+                        coral: { DEFAULT: '#F97316', dark: '#EA580C', light: '#FB923C' },
+                        royal: { DEFAULT: '#1E40AF', light: '#3B82F6' },
+                        amber: { DEFAULT: '#F59E0B', dark: '#D97706' },
+                        emerald: { DEFAULT: '#10B981', dark: '#059669' },
+                        kids: { cyan: '#06B6D4', magenta: '#EC4899', yellow: '#FACC15', lime: '#84CC16' },
+                        slate: { DEFAULT: '#475569', muted: '#64748B', light: '#94A3B8' }
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'system-ui', 'sans-serif'],
+                        'jakarta': ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base */
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', system-ui, sans-serif; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #FDF8F3; }
+        ::-webkit-scrollbar-thumb { background: #1E3A5F; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #0F172A; }
+
+        /* Hero Gradient */
+        .hero-gradient {
+            background: linear-gradient(135deg, #0F172A 0%, #1E3A5F 50%, #0F172A 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Floating Orbs */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .orb-coral {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(249, 115, 22, 0.4) 0%, transparent 70%);
+            top: -150px;
+            right: -100px;
+            animation: orbFloat1 25s ease-in-out infinite;
+        }
+
+        .orb-cyan {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.3) 0%, transparent 70%);
+            bottom: -100px;
+            left: -100px;
+            animation: orbFloat2 30s ease-in-out infinite;
+        }
+
+        .orb-amber {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.25) 0%, transparent 70%);
+            top: 40%;
+            left: 30%;
+            animation: orbFloat3 20s ease-in-out infinite;
+        }
+
+        .orb-royal {
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(30, 64, 175, 0.3) 0%, transparent 70%);
+            bottom: 20%;
+            right: 20%;
+            animation: orbFloat4 28s ease-in-out infinite;
+        }
+
+        @keyframes orbFloat1 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(-30px, 40px) scale(1.1); }
+            50% { transform: translate(20px, -20px) scale(0.95); }
+            75% { transform: translate(-20px, -30px) scale(1.05); }
+        }
+
+        @keyframes orbFloat2 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(40px, -30px) scale(1.08); }
+            66% { transform: translate(-30px, 20px) scale(0.92); }
+        }
+
+        @keyframes orbFloat3 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, 30px) scale(1.15); }
+        }
+
+        @keyframes orbFloat4 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            40% { transform: translate(-40px, -20px) scale(1.1); }
+            80% { transform: translate(20px, 40px) scale(0.9); }
+        }
+
+        /* Glass Effect */
+        .glass {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Float Animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Shimmer Animation */
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .shimmer-badge::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite;
+            border-radius: inherit;
+        }
+
+        /* Scroll Indicator */
+        .scroll-mouse {
+            width: 26px;
+            height: 42px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 13px;
+            position: relative;
+        }
+
+        .scroll-mouse::before {
+            content: '';
+            position: absolute;
+            width: 4px;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 2px;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: scrollBounce 2s infinite;
+        }
+
+        @keyframes scrollBounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); opacity: 1; }
+            100% { transform: translateX(-50%) translateY(16px); opacity: 0; }
+        }
+
+        /* Navigation */
+        .nav-scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 4px 30px rgba(30, 58, 95, 0.08);
+        }
+
+        .nav-link {
+            position: relative;
+            padding: 0.5rem 1rem;
+            color: #475569;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #F97316, #EA580C);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+            border-radius: 1px;
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 70%;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: #1E3A5F;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            height: 3px;
+            background: linear-gradient(90deg, #F97316, #EC4899, #06B6D4);
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+
+        /* Section Headers */
+        .section-label {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #F97316;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #1E3A5F;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+
+        @media (max-width: 768px) {
+            .section-title { font-size: 2rem; }
+        }
+
+        /* Cards */
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(30, 58, 95, 0.15);
+        }
+
+        /* Color Swatch */
+        .color-swatch {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .color-swatch:hover {
+            transform: translateY(-6px) scale(1.02);
+        }
+
+        .color-swatch.copied .swatch-check {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .swatch-check {
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 0.3s ease;
+        }
+
+        /* Tabs */
+        .tab-btn {
+            position: relative;
+            padding: 0.875rem 1.5rem;
+            font-weight: 600;
+            color: #64748B;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover {
+            color: #1E3A5F;
+            background: rgba(30, 58, 95, 0.05);
+        }
+
+        .tab-btn.active {
+            color: white;
+            background: #1E3A5F;
+            box-shadow: 0 4px 14px rgba(30, 58, 95, 0.25);
+        }
+
+        .tab-content {
+            display: none;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Code Block */
+        .code-block {
+            font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+            font-size: 0.875rem;
+            background: #0F172A;
+            color: #E2E8F0;
+            padding: 1rem 1.25rem;
+            border-radius: 12px;
+            overflow-x: auto;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #1E3A5F;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(30, 58, 95, 0.3);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Button Styles */
+        .btn-primary {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 14px;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .btn-ghost:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Logo Card in Hero */
+        .logo-hero-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 1.5rem;
+            transition: all 0.4s ease;
+        }
+
+        .logo-hero-card:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateY(-4px);
+        }
+
+        /* Architecture Line Animation */
+        .arch-line {
+            stroke-dasharray: 300;
+            stroke-dashoffset: 300;
+        }
+
+        .arch-line.animated {
+            animation: drawLine 1.5s ease forwards;
+        }
+
+        @keyframes drawLine {
+            to { stroke-dashoffset: 0; }
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(15, 23, 42, 0.98);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .mobile-menu.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .mobile-menu a {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        /* Hamburger */
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: currentColor;
+            margin: 6px 0;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.open span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 6px);
+        }
+
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.open span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -6px);
+        }
+
+        /* Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+    </style>
+</head>
+<body class="bg-cream text-navy">
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+        <div class="progress-bar" id="progress-bar"></div>
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="#" class="flex items-center gap-4">
+                    <img src="logos/flalingo_new.png" alt="Flalingo" class="h-10 brightness-0 invert transition-all duration-300" id="nav-logo">
+                    <span class="text-sm font-medium hidden sm:block text-white/50 transition-all duration-300" id="nav-title">Brand Guidelines</span>
+                </a>
+
+                <div class="hidden lg:flex items-center gap-1">
+                    <a href="#overview" class="nav-link" data-section="overview">Overview</a>
+                    <a href="#logos" class="nav-link" data-section="logos">Logos</a>
+                    <a href="#colors" class="nav-link" data-section="colors">Colors</a>
+                    <a href="#typography" class="nav-link" data-section="typography">Typography</a>
+                    <a href="#components" class="nav-link" data-section="components">Components</a>
+                    <a href="#downloads" class="ml-4 bg-navy text-white px-5 py-2.5 rounded-xl font-semibold hover:bg-navy-dark transition-all">
+                        Download
+                    </a>
+                </div>
+
+                <button id="menu-btn" class="lg:hidden hamburger z-[200] text-white">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu">
+        <a href="#overview" class="mobile-link">Overview</a>
+        <a href="#logos" class="mobile-link">Logos</a>
+        <a href="#colors" class="mobile-link">Colors</a>
+        <a href="#typography" class="mobile-link">Typography</a>
+        <a href="#components" class="mobile-link">Components</a>
+        <a href="#downloads" class="mobile-link">Downloads</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-gradient min-h-screen flex items-center relative">
+        <!-- Floating Orbs -->
+        <div class="orb orb-coral"></div>
+        <div class="orb orb-cyan"></div>
+        <div class="orb orb-amber"></div>
+        <div class="orb orb-royal"></div>
+
+        <div class="max-w-7xl mx-auto px-6 pt-32 pb-20 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Text Content -->
+                <div>
+                    <div class="glass inline-flex items-center gap-3 px-5 py-2.5 rounded-full mb-8 relative shimmer-badge" id="hero-badge">
+                        <span class="w-2 h-2 bg-emerald rounded-full animate-pulse"></span>
+                        <span class="text-white/80 text-sm font-medium">Official Brand Guidelines 2026</span>
+                    </div>
+
+                    <h1 class="text-5xl md:text-7xl font-extrabold text-white leading-tight mb-6" id="hero-title">
+                        <span class="block hero-word">Flalingo</span>
+                        <span class="block hero-word text-coral">Brand Kit</span>
+                    </h1>
+
+                    <p class="text-xl text-white/60 mb-10 max-w-lg leading-relaxed" id="hero-desc">
+                        Everything you need to represent Flalingo consistently across all touchpoints. From logos to typography, colors to components.
+                    </p>
+
+                    <div class="flex flex-wrap gap-4" id="hero-ctas">
+                        <a href="#logos" class="btn-primary">Explore Guidelines</a>
+                        <a href="#downloads" class="btn-ghost">Download Assets</a>
+                    </div>
+                </div>
+
+                <!-- Logo Cards Grid -->
+                <div class="grid grid-cols-2 gap-6" id="hero-logos">
+                    <div class="logo-hero-card animate-float" style="animation-delay: 0s">
+                        <img src="logos/flalingo_new.png" alt="Flalingo" class="h-16 mb-4">
+                        <span class="text-white/60 text-sm font-medium">Master Brand</span>
+                    </div>
+                    <div class="logo-hero-card animate-float mt-10" style="animation-delay: 0.5s">
+                        <img src="logos/flalingo_kids_new.png" alt="Flalingo Kids" class="h-16 mb-4">
+                        <span class="text-white/60 text-sm font-medium">Kids</span>
+                    </div>
+                    <div class="logo-hero-card animate-float" style="animation-delay: 1s">
+                        <img src="logos/flalingo_business_new.png" alt="Flalingo Business" class="h-16 mb-4">
+                        <span class="text-white/60 text-sm font-medium">Business</span>
+                    </div>
+                    <div class="logo-hero-card animate-float mt-10" style="animation-delay: 1.5s">
+                        <img src="logos/flalingo_exam_new.png" alt="Flalingo Exam" class="h-16 mb-4">
+                        <span class="text-white/60 text-sm font-medium">Exam</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3" id="scroll-indicator">
+            <div class="scroll-mouse"></div>
+            <span class="text-white/40 text-xs font-medium tracking-wider uppercase">Scroll</span>
+        </div>
+    </section>
+
+    <!-- Brand Overview Section -->
+    <section id="overview" class="py-32">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-20 reveal">
+                <span class="section-label">Brand Overview</span>
+                <h2 class="section-title mb-4">Who We Are</h2>
+                <p class="text-slate text-lg max-w-2xl mx-auto">
+                    Flalingo is a premium online English learning platform that combines human expertise with AI technology.
+                </p>
+            </div>
+
+            <!-- Brand Architecture -->
+            <div class="bg-white rounded-3xl p-10 md:p-14 shadow-lg shadow-navy/5 mb-16 reveal">
+                <h3 class="text-2xl font-bold text-navy mb-10 text-center">Brand Architecture</h3>
+
+                <!-- Master Brand -->
+                <div class="flex justify-center mb-8">
+                    <div class="bg-gradient-to-br from-navy to-navy-dark rounded-2xl p-6 text-center card-hover">
+                        <img src="logos/flalingo_new.png" alt="Flalingo" class="h-10 mx-auto mb-3 brightness-0 invert">
+                        <span class="text-white font-semibold">Master Brand</span>
+                    </div>
+                </div>
+
+                <!-- Connection Lines SVG -->
+                <div class="flex justify-center mb-8">
+                    <svg width="400" height="60" viewBox="0 0 400 60" class="hidden md:block">
+                        <path d="M200 0 L200 20 L50 20 L50 60" stroke="#E5E7EB" stroke-width="2" fill="none" class="arch-line"/>
+                        <path d="M200 0 L200 20 L150 20 L150 60" stroke="#E5E7EB" stroke-width="2" fill="none" class="arch-line"/>
+                        <path d="M200 0 L200 20 L250 20 L250 60" stroke="#E5E7EB" stroke-width="2" fill="none" class="arch-line"/>
+                        <path d="M200 0 L200 20 L350 20 L350 60" stroke="#E5E7EB" stroke-width="2" fill="none" class="arch-line"/>
+                    </svg>
+                </div>
+
+                <!-- Sub Brands -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
+                    <div class="bg-cream rounded-2xl p-5 text-center card-hover border-2 border-transparent hover:border-coral/30">
+                        <img src="logos/flalingo_new.png" alt="Adult" class="h-8 mx-auto mb-3">
+                        <h4 class="font-bold text-navy text-sm mb-1">Adult</h4>
+                        <p class="text-slate-muted text-xs">General English</p>
+                        <div class="flex justify-center gap-1.5 mt-3">
+                            <span class="w-4 h-4 rounded-full bg-navy"></span>
+                            <span class="w-4 h-4 rounded-full bg-coral"></span>
+                        </div>
+                    </div>
+                    <div class="bg-cream rounded-2xl p-5 text-center card-hover border-2 border-transparent hover:border-kids-cyan/30">
+                        <img src="logos/flalingo_kids_new.png" alt="Kids" class="h-8 mx-auto mb-3">
+                        <h4 class="font-bold text-navy text-sm mb-1">Kids</h4>
+                        <p class="text-slate-muted text-xs">Ages 3-13</p>
+                        <div class="flex justify-center gap-1.5 mt-3">
+                            <span class="w-4 h-4 rounded-full bg-kids-cyan"></span>
+                            <span class="w-4 h-4 rounded-full bg-kids-magenta"></span>
+                            <span class="w-4 h-4 rounded-full bg-kids-yellow"></span>
+                        </div>
+                    </div>
+                    <div class="bg-cream rounded-2xl p-5 text-center card-hover border-2 border-transparent hover:border-royal/30">
+                        <img src="logos/flalingo_business_new.png" alt="Business" class="h-8 mx-auto mb-3">
+                        <h4 class="font-bold text-navy text-sm mb-1">Business</h4>
+                        <p class="text-slate-muted text-xs">Career Focused</p>
+                        <div class="flex justify-center gap-1.5 mt-3">
+                            <span class="w-4 h-4 rounded-full bg-navy-dark"></span>
+                            <span class="w-4 h-4 rounded-full bg-royal"></span>
+                        </div>
+                    </div>
+                    <div class="bg-cream rounded-2xl p-5 text-center card-hover border-2 border-transparent hover:border-amber/30">
+                        <img src="logos/flalingo_exam_new.png" alt="Exam" class="h-8 mx-auto mb-3">
+                        <h4 class="font-bold text-navy text-sm mb-1">Exam</h4>
+                        <p class="text-slate-muted text-xs">IELTS, TOEFL</p>
+                        <div class="flex justify-center gap-1.5 mt-3">
+                            <span class="w-4 h-4 rounded-full bg-navy"></span>
+                            <span class="w-4 h-4 rounded-full bg-amber"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- USPs -->
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-5 reveal">
+                <div class="bg-white rounded-2xl p-6 text-center shadow-md shadow-navy/5 card-hover">
+                    <div class="w-12 h-12 bg-coral/10 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-6 h-6 text-coral" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h4 class="font-bold text-navy text-sm">Human + AI</h4>
+                    <p class="text-slate-muted text-xs mt-1">FLAI Coach</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 text-center shadow-md shadow-navy/5 card-hover">
+                    <div class="w-12 h-12 bg-royal/10 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-6 h-6 text-royal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                    </div>
+                    <h4 class="font-bold text-navy text-sm">Oxford Press</h4>
+                    <p class="text-slate-muted text-xs mt-1">Materials</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 text-center shadow-md shadow-navy/5 card-hover">
+                    <div class="w-12 h-12 bg-emerald/10 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-6 h-6 text-emerald" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <h4 class="font-bold text-navy text-sm">Smart Match</h4>
+                    <p class="text-slate-muted text-xs mt-1">18 Criteria</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 text-center shadow-md shadow-navy/5 card-hover">
+                    <div class="w-12 h-12 bg-amber/10 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-6 h-6 text-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                    </div>
+                    <h4 class="font-bold text-navy text-sm">2500+</h4>
+                    <p class="text-slate-muted text-xs mt-1">Teachers</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 text-center shadow-md shadow-navy/5 card-hover">
+                    <div class="w-12 h-12 bg-navy/10 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-6 h-6 text-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h4 class="font-bold text-navy text-sm">30-Day</h4>
+                    <p class="text-slate-muted text-xs mt-1">Guarantee</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Logo Section -->
+    <section id="logos" class="py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <span class="section-label">Logo System</span>
+                <h2 class="section-title mb-4">Our Logos</h2>
+                <p class="text-slate text-lg max-w-2xl mx-auto">
+                    Each sub-brand maintains the core Flalingo identity while expressing its unique personality.
+                </p>
+            </div>
+
+            <!-- Logo Tabs -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12 reveal">
+                <button class="tab-btn active" data-tab="master">Master Brand</button>
+                <button class="tab-btn" data-tab="kids">Kids</button>
+                <button class="tab-btn" data-tab="business">Business</button>
+                <button class="tab-btn" data-tab="exam">Exam</button>
+            </div>
+
+            <!-- Tab Contents -->
+            <div class="reveal">
+                <!-- Master Brand -->
+                <div id="tab-master" class="tab-content active">
+                    <div class="grid lg:grid-cols-2 gap-8">
+                        <div class="bg-cream rounded-3xl p-10">
+                            <div class="bg-white rounded-2xl p-16 flex items-center justify-center mb-6">
+                                <img src="logos/flalingo_new.png" alt="Flalingo Logo" class="max-h-20">
+                            </div>
+                            <h4 class="font-bold text-navy text-lg mb-2">Primary Logo</h4>
+                            <p class="text-slate text-sm">Use on light backgrounds. This is the preferred version for most applications.</p>
+                        </div>
+                        <div class="bg-navy rounded-3xl p-10">
+                            <div class="bg-navy-dark rounded-2xl p-16 flex items-center justify-center mb-6">
+                                <img src="logos/flalingo_new.png" alt="Flalingo Logo" class="max-h-20 brightness-0 invert">
+                            </div>
+                            <h4 class="font-bold text-white text-lg mb-2">On Dark Backgrounds</h4>
+                            <p class="text-white/60 text-sm">Use white version when placing logo on dark backgrounds.</p>
+                        </div>
+                    </div>
+
+                    <!-- Logo Anatomy -->
+                    <div class="mt-12 bg-cream rounded-3xl p-10">
+                        <h4 class="font-bold text-navy text-xl mb-8">Logo Anatomy</h4>
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <div class="bg-white rounded-2xl p-6">
+                                <div class="w-14 h-14 bg-navy rounded-xl flex items-center justify-center mb-4">
+                                    <span class="text-white font-bold text-2xl">Fl</span>
+                                </div>
+                                <h5 class="font-bold text-navy mb-2">Navy Wordmark</h5>
+                                <p class="text-slate text-sm">"Fla" in Navy (#1E3A5F) represents authority and trust.</p>
+                            </div>
+                            <div class="bg-white rounded-2xl p-6">
+                                <div class="w-14 h-14 bg-coral rounded-xl flex items-center justify-center mb-4">
+                                    <span class="text-white font-bold text-2xl">a</span>
+                                </div>
+                                <h5 class="font-bold text-navy mb-2">Speech Bubble</h5>
+                                <p class="text-slate text-sm">The "a" contains a speech bubble, symbolizing conversation.</p>
+                            </div>
+                            <div class="bg-white rounded-2xl p-6">
+                                <div class="w-14 h-14 bg-coral rounded-xl flex items-center justify-center mb-4">
+                                    <span class="text-white font-bold text-2xl">go</span>
+                                </div>
+                                <h5 class="font-bold text-navy mb-2">Coral Accent</h5>
+                                <p class="text-slate text-sm">"lingo" in Coral (#F97316) brings energy and transformation.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kids -->
+                <div id="tab-kids" class="tab-content">
+                    <div class="grid lg:grid-cols-2 gap-8">
+                        <div class="bg-gradient-to-br from-kids-cyan/10 via-kids-magenta/10 to-kids-yellow/10 rounded-3xl p-10">
+                            <div class="bg-white rounded-2xl p-16 flex items-center justify-center mb-6">
+                                <img src="logos/flalingo_kids_new.png" alt="Flalingo Kids Logo" class="max-h-24">
+                            </div>
+                            <h4 class="font-bold text-navy text-lg mb-2">Kids Logo</h4>
+                            <p class="text-slate text-sm">Playful badge with dashed border, crown element, and vibrant colors.</p>
+                        </div>
+                        <div class="bg-white rounded-3xl p-10 border-2 border-kids-cyan/30">
+                            <h4 class="font-bold text-navy text-xl mb-6">Kids Personality</h4>
+                            <ul class="space-y-4">
+                                <li class="flex items-start gap-3">
+                                    <span class="w-6 h-6 bg-kids-cyan rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                    </span>
+                                    <div>
+                                        <span class="font-semibold text-navy">Safe & Playful</span>
+                                        <p class="text-slate text-sm">Extra rounded corners (20px+), vibrant gradients</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="w-6 h-6 bg-kids-magenta rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                    </span>
+                                    <div>
+                                        <span class="font-semibold text-navy">Parent-Focused</span>
+                                        <p class="text-slate text-sm">Appeals to both parents and children</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Business -->
+                <div id="tab-business" class="tab-content">
+                    <div class="grid lg:grid-cols-2 gap-8">
+                        <div class="bg-gradient-to-br from-navy-dark to-royal/30 rounded-3xl p-10">
+                            <div class="bg-white rounded-2xl p-16 flex items-center justify-center mb-6">
+                                <img src="logos/flalingo_business_new.png" alt="Flalingo Business Logo" class="max-h-24">
+                            </div>
+                            <h4 class="font-bold text-white text-lg mb-2">Business Logo</h4>
+                            <p class="text-white/60 text-sm">Shield with growth arrow symbolizes corporate protection and ROI.</p>
+                        </div>
+                        <div class="bg-white rounded-3xl p-10 border-2 border-royal/30">
+                            <h4 class="font-bold text-navy text-xl mb-6">Business Personality</h4>
+                            <ul class="space-y-4">
+                                <li class="flex items-start gap-3">
+                                    <span class="w-6 h-6 bg-navy-dark rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                    </span>
+                                    <div>
+                                        <span class="font-semibold text-navy">Corporate Authority</span>
+                                        <p class="text-slate text-sm">Sharper, geometric forms</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="w-6 h-6 bg-royal rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                    </span>
+                                    <div>
+                                        <span class="font-semibold text-navy">ROI Focused</span>
+                                        <p class="text-slate text-sm">Metrics-driven, performance prominent</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exam -->
+                <div id="tab-exam" class="tab-content">
+                    <div class="grid lg:grid-cols-2 gap-8">
+                        <div class="bg-gradient-to-br from-amber/10 to-coral/10 rounded-3xl p-10">
+                            <div class="bg-white rounded-2xl p-16 flex items-center justify-center mb-6">
+                                <img src="logos/flalingo_exam_new.png" alt="Flalingo Exam Logo" class="max-h-24">
+                            </div>
+                            <h4 class="font-bold text-navy text-lg mb-2">Exam Logo</h4>
+                            <p class="text-slate text-sm">Target with checkmark represents goal achievement.</p>
+                        </div>
+                        <div class="bg-white rounded-3xl p-10 border-2 border-amber/30">
+                            <h4 class="font-bold text-navy text-xl mb-6">Exam Personality</h4>
+                            <ul class="space-y-4">
+                                <li class="flex items-start gap-3">
+                                    <span class="w-6 h-6 bg-amber rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                    </span>
+                                    <div>
+                                        <span class="font-semibold text-navy">Goal Focused</span>
+                                        <p class="text-slate text-sm">Target score guarantee, clear timelines</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Do's and Don'ts -->
+            <div class="grid md:grid-cols-2 gap-8 mt-16 reveal">
+                <div class="bg-emerald/5 border-2 border-emerald/30 rounded-3xl p-8">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 bg-emerald rounded-full flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                        </div>
+                        <h4 class="font-bold text-navy text-lg">Do's</h4>
+                    </div>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-3 text-slate">
+                            <svg class="w-5 h-5 text-emerald flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            Use full color on light backgrounds
+                        </li>
+                        <li class="flex items-center gap-3 text-slate">
+                            <svg class="w-5 h-5 text-emerald flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            Use white version on dark backgrounds
+                        </li>
+                        <li class="flex items-center gap-3 text-slate">
+                            <svg class="w-5 h-5 text-emerald flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            Maintain minimum clear space
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-red-50 border-2 border-red-200 rounded-3xl p-8">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 bg-red-500 rounded-full flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                        </div>
+                        <h4 class="font-bold text-navy text-lg">Don'ts</h4>
+                    </div>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-3 text-slate">
+                            <svg class="w-5 h-5 text-red-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                            Stretch or distort proportions
+                        </li>
+                        <li class="flex items-center gap-3 text-slate">
+                            <svg class="w-5 h-5 text-red-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                            Change logo colors arbitrarily
+                        </li>
+                        <li class="flex items-center gap-3 text-slate">
+                            <svg class="w-5 h-5 text-red-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                            Add shadows or effects
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Colors Section -->
+    <section id="colors" class="py-32">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <span class="section-label">Color System</span>
+                <h2 class="section-title mb-4">Our Colors</h2>
+                <p class="text-slate text-lg max-w-2xl mx-auto">
+                    Click any color to copy. A carefully crafted palette that supports our brand.
+                </p>
+            </div>
+
+            <!-- Core Palette -->
+            <div class="mb-16 reveal">
+                <h3 class="text-xl font-bold text-navy mb-8">Core Palette</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
+                    <div class="color-swatch bg-white rounded-2xl overflow-hidden shadow-lg shadow-navy/5" data-color="#1E3A5F" data-name="Navy">
+                        <div class="h-36 bg-[#1E3A5F] relative">
+                            <div class="swatch-check absolute inset-0 flex items-center justify-center bg-black/30">
+                                <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <h4 class="font-bold text-navy">Navy</h4>
+                            <p class="text-slate-muted text-sm font-mono mt-1">#1E3A5F</p>
+                            <p class="text-slate text-xs mt-2">Primary text</p>
+                        </div>
+                    </div>
+                    <div class="color-swatch bg-white rounded-2xl overflow-hidden shadow-lg shadow-navy/5" data-color="#FDF8F3" data-name="Cream">
+                        <div class="h-36 bg-[#FDF8F3] border-b relative">
+                            <div class="swatch-check absolute inset-0 flex items-center justify-center bg-black/10">
+                                <svg class="w-10 h-10 text-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <h4 class="font-bold text-navy">Cream</h4>
+                            <p class="text-slate-muted text-sm font-mono mt-1">#FDF8F3</p>
+                            <p class="text-slate text-xs mt-2">Background</p>
+                        </div>
+                    </div>
+                    <div class="color-swatch bg-white rounded-2xl overflow-hidden shadow-lg shadow-navy/5" data-color="#F97316" data-name="Coral">
+                        <div class="h-36 bg-[#F97316] relative">
+                            <div class="swatch-check absolute inset-0 flex items-center justify-center bg-black/30">
+                                <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <h4 class="font-bold text-navy">Coral</h4>
+                            <p class="text-slate-muted text-sm font-mono mt-1">#F97316</p>
+                            <p class="text-slate text-xs mt-2">Brand accent</p>
+                        </div>
+                    </div>
+                    <div class="color-swatch bg-white rounded-2xl overflow-hidden shadow-lg shadow-navy/5" data-color="#10B981" data-name="Emerald">
+                        <div class="h-36 bg-[#10B981] relative">
+                            <div class="swatch-check absolute inset-0 flex items-center justify-center bg-black/30">
+                                <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <h4 class="font-bold text-navy">Emerald</h4>
+                            <p class="text-slate-muted text-sm font-mono mt-1">#10B981</p>
+                            <p class="text-slate text-xs mt-2">CTA buttons</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Segment Colors -->
+            <div class="reveal">
+                <h3 class="text-xl font-bold text-navy mb-8">Segment Colors</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                    <div class="color-swatch bg-white rounded-xl overflow-hidden shadow-md" data-color="#06B6D4" data-name="Kids Cyan">
+                        <div class="h-20 bg-[#06B6D4] relative"><div class="swatch-check absolute inset-0 flex items-center justify-center bg-black/30"><svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg></div></div>
+                        <div class="p-3"><p class="text-xs font-semibold text-navy">Cyan</p><p class="text-xs text-slate-muted font-mono">#06B6D4</p></div>
+                    </div>
+                    <div class="color-swatch bg-white rounded-xl overflow-hidden shadow-md" data-color="#EC4899" data-name="Kids Magenta">
+                        <div class="h-20 bg-[#EC4899] relative"><div class="swatch-check absolute inset-0 flex items-center justify-center bg-black/30"><svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg></div></div>
+                        <div class="p-3"><p class="text-xs font-semibold text-navy">Magenta</p><p class="text-xs text-slate-muted font-mono">#EC4899</p></div>
+                    </div>
+                    <div class="color-swatch bg-white rounded-xl overflow-hidden shadow-md" data-color="#FACC15" data-name="Kids Yellow">
+                        <div class="h-20 bg-[#FACC15] relative"><div class="swatch-check absolute inset-0 flex items-center justify-center bg-black/30"><svg class="w-6 h-6 text-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg></div></div>
+                        <div class="p-3"><p class="text-xs font-semibold text-navy">Yellow</p><p class="text-xs text-slate-muted font-mono">#FACC15</p></div>
+                    </div>
+                    <div class="color-swatch bg-white rounded-xl overflow-hidden shadow-md" data-color="#1E40AF" data-name="Royal Blue">
+                        <div class="h-20 bg-[#1E40AF] relative"><div class="swatch-check absolute inset-0 flex items-center justify-center bg-black/30"><svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg></div></div>
+                        <div class="p-3"><p class="text-xs font-semibold text-navy">Royal</p><p class="text-xs text-slate-muted font-mono">#1E40AF</p></div>
+                    </div>
+                    <div class="color-swatch bg-white rounded-xl overflow-hidden shadow-md" data-color="#F59E0B" data-name="Amber">
+                        <div class="h-20 bg-[#F59E0B] relative"><div class="swatch-check absolute inset-0 flex items-center justify-center bg-black/30"><svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg></div></div>
+                        <div class="p-3"><p class="text-xs font-semibold text-navy">Amber</p><p class="text-xs text-slate-muted font-mono">#F59E0B</p></div>
+                    </div>
+                    <div class="color-swatch bg-white rounded-xl overflow-hidden shadow-md" data-color="#475569" data-name="Slate">
+                        <div class="h-20 bg-[#475569] relative"><div class="swatch-check absolute inset-0 flex items-center justify-center bg-black/30"><svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg></div></div>
+                        <div class="p-3"><p class="text-xs font-semibold text-navy">Slate</p><p class="text-xs text-slate-muted font-mono">#475569</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Typography Section -->
+    <section id="typography" class="py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <span class="section-label">Typography</span>
+                <h2 class="section-title mb-4">Type System</h2>
+                <p class="text-slate text-lg max-w-2xl mx-auto">
+                    Our typography creates hierarchy and brand recognition.
+                </p>
+            </div>
+
+            <!-- Font Families -->
+            <div class="grid md:grid-cols-2 gap-8 mb-16 reveal">
+                <div class="bg-cream rounded-3xl p-10">
+                    <h3 class="text-lg font-bold text-navy mb-6">Primary Font</h3>
+                    <div class="bg-white rounded-2xl p-10 mb-6">
+                        <p class="font-inter text-6xl font-bold text-navy mb-4">Inter</p>
+                        <p class="font-inter text-slate">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+                        <p class="font-inter text-slate">abcdefghijklmnopqrstuvwxyz</p>
+                        <p class="font-inter text-slate">0123456789</p>
+                    </div>
+                    <div class="code-block">
+                        <code>font-family: 'Inter', system-ui, sans-serif;</code>
+                    </div>
+                </div>
+                <div class="bg-cream rounded-3xl p-10">
+                    <h3 class="text-lg font-bold text-navy mb-6">Alternative Font</h3>
+                    <div class="bg-white rounded-2xl p-10 mb-6">
+                        <p class="font-jakarta text-6xl font-bold text-navy mb-4">Jakarta</p>
+                        <p class="font-jakarta text-slate">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+                        <p class="font-jakarta text-slate">abcdefghijklmnopqrstuvwxyz</p>
+                        <p class="font-jakarta text-slate">0123456789</p>
+                    </div>
+                    <div class="code-block">
+                        <code>font-family: 'Plus Jakarta Sans', sans-serif;</code>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Type Scale -->
+            <div class="bg-cream rounded-3xl p-10 reveal">
+                <h3 class="text-lg font-bold text-navy mb-8">Type Scale</h3>
+                <div class="space-y-4">
+                    <div class="bg-white rounded-2xl p-6 flex flex-col md:flex-row md:items-center gap-4">
+                        <div class="md:w-32 flex-shrink-0">
+                            <span class="text-xs text-slate-muted">H1</span>
+                            <p class="text-sm text-slate">36px / Bold</p>
+                        </div>
+                        <p class="text-4xl font-bold text-navy">Main Titles</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 flex flex-col md:flex-row md:items-center gap-4">
+                        <div class="md:w-32 flex-shrink-0">
+                            <span class="text-xs text-slate-muted">H2</span>
+                            <p class="text-sm text-slate">24px / Bold</p>
+                        </div>
+                        <p class="text-2xl font-bold text-navy">Section Headers</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 flex flex-col md:flex-row md:items-center gap-4">
+                        <div class="md:w-32 flex-shrink-0">
+                            <span class="text-xs text-slate-muted">Body</span>
+                            <p class="text-sm text-slate">16px / Regular</p>
+                        </div>
+                        <p class="text-base text-slate">Standard body text for content</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Components Section -->
+    <section id="components" class="py-32">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <span class="section-label">UI Library</span>
+                <h2 class="section-title mb-4">Components</h2>
+                <p class="text-slate text-lg max-w-2xl mx-auto">
+                    Reusable components for brand consistency.
+                </p>
+            </div>
+
+            <!-- Buttons -->
+            <div class="mb-16 reveal">
+                <h3 class="text-xl font-bold text-navy mb-8">Buttons</h3>
+                <div class="bg-white rounded-3xl p-10 shadow-lg shadow-navy/5">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                        <div>
+                            <p class="text-sm text-slate-muted mb-3">Adult</p>
+                            <button class="w-full bg-emerald hover:bg-emerald-dark text-white py-4 px-6 rounded-2xl font-semibold transition-all shadow-lg shadow-emerald/25">Primary CTA</button>
+                        </div>
+                        <div>
+                            <p class="text-sm text-slate-muted mb-3">Kids</p>
+                            <button class="w-full bg-kids-magenta hover:opacity-90 text-white py-4 px-6 rounded-2xl font-semibold transition-all shadow-lg shadow-kids-magenta/25">Let's Start!</button>
+                        </div>
+                        <div>
+                            <p class="text-sm text-slate-muted mb-3">Business</p>
+                            <button class="w-full bg-royal hover:opacity-90 text-white py-4 px-6 rounded-2xl font-semibold transition-all shadow-lg shadow-royal/25">Request Demo</button>
+                        </div>
+                        <div>
+                            <p class="text-sm text-slate-muted mb-3">Exam</p>
+                            <button class="w-full bg-amber hover:bg-amber-dark text-white py-4 px-6 rounded-2xl font-semibold transition-all shadow-lg shadow-amber/25">Start Test</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Badges -->
+            <div class="reveal">
+                <h3 class="text-xl font-bold text-navy mb-8">Badges</h3>
+                <div class="bg-white rounded-3xl p-10 shadow-lg shadow-navy/5">
+                    <div class="flex flex-wrap gap-4">
+                        <span class="bg-emerald/10 text-emerald px-4 py-2 rounded-full text-sm font-semibold">Success</span>
+                        <span class="bg-coral/10 text-coral px-4 py-2 rounded-full text-sm font-semibold">New</span>
+                        <span class="bg-royal/10 text-royal px-4 py-2 rounded-full text-sm font-semibold">Business</span>
+                        <span class="bg-amber/10 text-amber px-4 py-2 rounded-full text-sm font-semibold">Premium</span>
+                        <span class="bg-kids-cyan/10 text-kids-cyan px-4 py-2 rounded-full text-sm font-semibold">Kids</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Downloads Section -->
+    <section id="downloads" class="py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <span class="section-label">Resources</span>
+                <h2 class="section-title mb-4">Download Assets</h2>
+                <p class="text-slate text-lg max-w-2xl mx-auto">
+                    Get all the brand assets you need.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+                <div class="bg-cream rounded-3xl p-6 card-hover">
+                    <div class="w-14 h-14 bg-coral/10 rounded-2xl flex items-center justify-center mb-4">
+                        <svg class="w-7 h-7 text-coral" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    </div>
+                    <h4 class="font-bold text-navy text-lg mb-2">Master Logo</h4>
+                    <p class="text-slate text-sm mb-4">PNG format</p>
+                    <a href="logos/flalingo_new.png" download class="inline-flex items-center gap-2 text-coral font-semibold hover:underline">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                        Download
+                    </a>
+                </div>
+                <div class="bg-cream rounded-3xl p-6 card-hover">
+                    <div class="w-14 h-14 bg-kids-cyan/10 rounded-2xl flex items-center justify-center mb-4">
+                        <svg class="w-7 h-7 text-kids-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    </div>
+                    <h4 class="font-bold text-navy text-lg mb-2">Kids Logo</h4>
+                    <p class="text-slate text-sm mb-4">PNG format</p>
+                    <a href="logos/flalingo_kids_new.png" download class="inline-flex items-center gap-2 text-kids-cyan font-semibold hover:underline">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                        Download
+                    </a>
+                </div>
+                <div class="bg-cream rounded-3xl p-6 card-hover">
+                    <div class="w-14 h-14 bg-royal/10 rounded-2xl flex items-center justify-center mb-4">
+                        <svg class="w-7 h-7 text-royal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    </div>
+                    <h4 class="font-bold text-navy text-lg mb-2">Business Logo</h4>
+                    <p class="text-slate text-sm mb-4">PNG format</p>
+                    <a href="logos/flalingo_business_new.png" download class="inline-flex items-center gap-2 text-royal font-semibold hover:underline">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                        Download
+                    </a>
+                </div>
+                <div class="bg-cream rounded-3xl p-6 card-hover">
+                    <div class="w-14 h-14 bg-amber/10 rounded-2xl flex items-center justify-center mb-4">
+                        <svg class="w-7 h-7 text-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    </div>
+                    <h4 class="font-bold text-navy text-lg mb-2">Exam Logo</h4>
+                    <p class="text-slate text-sm mb-4">PNG format</p>
+                    <a href="logos/flalingo_exam_new.png" download class="inline-flex items-center gap-2 text-amber font-semibold hover:underline">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                        Download
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy-dark py-16">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-3">
+                    <img src="logos/flalingo_new.png" alt="Flalingo" class="h-8 brightness-0 invert">
+                    <span class="text-white/50 text-sm">Brand Guidelines</span>
+                </div>
+                <p class="text-white/30 text-sm">2026 Flalingo. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast -->
+    <div id="toast" class="toast">
+        <svg class="w-5 h-5 text-emerald" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+        <span id="toast-message">Copied!</span>
+    </div>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Navigation
+        const navbar = document.getElementById('navbar');
+        const progressBar = document.getElementById('progress-bar');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('section[id]');
+        const navTitle = document.getElementById('nav-title');
+        const navLogo = document.getElementById('nav-logo');
+        const menuBtn = document.getElementById('menu-btn');
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            progressBar.style.width = (scrollTop / scrollHeight) * 100 + '%';
+
+            if (scrollTop > 100) {
+                navbar.classList.add('nav-scrolled');
+                navTitle.classList.remove('text-white/50');
+                navTitle.classList.add('text-slate');
+                navLogo.classList.remove('brightness-0', 'invert');
+                menuBtn.classList.remove('text-white');
+                menuBtn.classList.add('text-navy');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+                navTitle.classList.add('text-white/50');
+                navTitle.classList.remove('text-slate');
+                navLogo.classList.add('brightness-0', 'invert');
+                menuBtn.classList.add('text-white');
+                menuBtn.classList.remove('text-navy');
+            }
+
+            let current = '';
+            sections.forEach(section => {
+                if (scrollTop >= section.offsetTop - 200) current = section.id;
+            });
+            navLinks.forEach(link => {
+                link.classList.toggle('active', link.dataset.section === current);
+            });
+        });
+
+        // Mobile Menu
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            menuBtn.classList.toggle('open');
+            mobileMenu.classList.toggle('open');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                menuBtn.classList.remove('open');
+                mobileMenu.classList.remove('open');
+            });
+        });
+
+        // Logo Tabs
+        document.querySelectorAll('.tab-btn[data-tab]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn[data-tab]').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active');
+            });
+        });
+
+        // Color Copy
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toast-message');
+        document.querySelectorAll('.color-swatch').forEach(swatch => {
+            swatch.addEventListener('click', async () => {
+                await navigator.clipboard.writeText(swatch.dataset.color);
+                swatch.classList.add('copied');
+                toastMessage.textContent = `${swatch.dataset.name} (${swatch.dataset.color}) copied!`;
+                toast.classList.add('show');
+                setTimeout(() => {
+                    swatch.classList.remove('copied');
+                    toast.classList.remove('show');
+                }, 2000);
+            });
+        });
+
+        // GSAP Animations
+        const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' }});
+
+        // Set initial states
+        gsap.set('.logo-hero-card', { y: 50, opacity: 0 });
+        gsap.set('#hero-badge', { y: 30, opacity: 0 });
+        gsap.set('.hero-word', { y: 60, opacity: 0 });
+        gsap.set('#hero-desc', { y: 30, opacity: 0 });
+        gsap.set('#hero-ctas', { y: 30, opacity: 0 });
+        gsap.set('#scroll-indicator', { opacity: 0 });
+
+        heroTl
+            .to('#hero-badge', { y: 0, opacity: 1, duration: 0.8 })
+            .to('.hero-word', { y: 0, opacity: 1, duration: 1, stagger: 0.2 }, '-=0.4')
+            .to('#hero-desc', { y: 0, opacity: 1, duration: 0.8 }, '-=0.6')
+            .to('#hero-ctas', { y: 0, opacity: 1, duration: 0.8 }, '-=0.6')
+            .to('.logo-hero-card', { y: 0, opacity: 1, duration: 0.8, stagger: 0.15 }, '-=1')
+            .to('#scroll-indicator', { opacity: 1, duration: 0.6 }, '-=0.3');
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            gsap.to(el, {
+                scrollTrigger: { trigger: el, start: 'top 85%' },
+                y: 0, opacity: 1, duration: 0.8, ease: 'power3.out'
+            });
+        });
+
+        ScrollTrigger.create({
+            trigger: '.arch-line',
+            start: 'top 70%',
+            onEnter: () => document.querySelectorAll('.arch-line').forEach(l => l.classList.add('animated'))
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                e.preventDefault();
+                document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
